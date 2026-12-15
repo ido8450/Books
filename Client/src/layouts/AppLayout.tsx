@@ -1,6 +1,7 @@
 import { FC, useState } from 'react';
 import { Outlet } from '@tanstack/react-router';
 import { AppBar, Toolbar, Box, Typography } from '@mui/material';
+import { BookOpen } from 'lucide-react';
 
 const AppLayout: FC = () => {
   const [refreshKey, _setRefreshKey] = useState(0);
@@ -21,14 +22,14 @@ const AppLayout: FC = () => {
       <Box
         sx={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
+          top: '10%',
+          left: '10%',
+          right: '10%',
+          bottom: '10%',
           backgroundImage: "url('/bookslogo.png')",
           backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'left 85%',
-          backgroundSize: '60%',
+          backgroundPosition: 'center',
+          backgroundSize: 'contain',
           opacity: 0.15,
           zIndex: 0,
           pointerEvents: 'none',
@@ -50,9 +51,10 @@ const AppLayout: FC = () => {
             height: '10vh',
             display: 'flex',
             justifyContent: 'center',
-            bgcolor: 'background.paper',
-            color: 'text.primary',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+            background: 'linear-gradient(135deg, #F3C49B 0%, #E49A61 55%, #C9783F 100%)',
+            color: '#ffffff',
+            boxShadow: '0 6px 18px rgba(228, 154, 97, 0.35), inset 0 1px 0 rgba(255,255,255,0.35)',
+            border: '1px solid rgba(255, 255, 255, 0.4)',
             borderRadius: '32px',
             padding: '0 !important',
             direction: 'rtl',
@@ -69,9 +71,22 @@ const AppLayout: FC = () => {
               direction: 'rtl',
             }}
           >
-            <Typography variant="h3" sx={{ direction: 'rtl' }}>
-              ספרים
-            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, direction: 'rtl' }}>
+              <BookOpen size={30} strokeWidth={1.8} color="#ffffff" />
+              <Typography
+                variant="h3"
+                sx={{
+                  color: '#ffffff',
+                  fontFamily: '"Frank Ruhl Libre", "David Libre", Georgia, serif',
+                  fontSize: { xs: '26px', md: '32px' },
+                  fontWeight: 700,
+                  letterSpacing: '1px',
+                  textShadow: '0 2px 6px rgba(0, 0, 0, 0.2)',
+                }}
+              >
+                ספרייה
+              </Typography>
+            </Box>
           </Toolbar>
         </AppBar>
       </Box>

@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-router';
 import AppLayout from '@/layouts/AppLayout';
 import Home from '@/pages/Home/Home';
+import BookPage from '@/pages/Book/BookPage';
 
 const ProtectedLayout = () => {
   // const routerState = useRouterState();
@@ -40,13 +41,19 @@ const homeRoute = createRoute({
   component: Home,
 });
 
+const bookRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/books/$bookId',
+  component: BookPage,
+});
+
 const notFoundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '*',
   component: () => <Navigate to="/" />,
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, notFoundRoute]);
+const routeTree = rootRoute.addChildren([homeRoute, bookRoute, notFoundRoute]);
 
 export const router = createRouter({
   routeTree,
